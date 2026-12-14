@@ -114,7 +114,7 @@ Hosting is Netlify plus Neon. Do not use any other app publisher for this repo.
 1. Create a Neon project on the free plan. Copy the pooled connection string into `DATABASE_URL` and the direct string into `DATABASE_URL_UNPOOLED`.
 2. Create a GitHub OAuth app with the callback URL above, using the Netlify site origin you expect (`https://<site-name>.netlify.app` or your custom domain).
 3. Generate `AUTH_SECRET`.
-4. In Netlify, import this GitHub repo. Build settings come from `netlify.toml`: `npm run db:migrate && npm run build`, publish directory `.next`, Node 22. The Next.js runtime is installed by Netlify. Do not pin `@netlify/plugin-nextjs`.
+4. In Netlify, import this GitHub repo. Build settings come from `netlify.toml`: `npm run db:migrate && npm run build`, publish directory `.next`, Node 22. `netlify.toml` declares `@netlify/plugin-nextjs` (no version pin). That plugin is required: without it Netlify publishes `.next` as static files and every route returns 404.
 5. Add the environment variables for Builds and Functions, then deploy.
 6. Open `/login` and use **Try the demo**. The first demo sign-in seeds Helio if the tables exist. You can also run `DATABASE_URL=... npm run db:seed` once from your machine.
 

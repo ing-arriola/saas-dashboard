@@ -5,17 +5,13 @@ import GitHub from "next-auth/providers/github";
 import { seedDatabase } from "@/db/seed";
 import { DEMO_USER_EMAIL, DEMO_USER_ID } from "@/db/ids";
 
+import { authConfig } from "./auth.config";
 import { upsertGithubUser } from "./github-user";
 
 const githubEnabled = Boolean(process.env.AUTH_GITHUB_ID && process.env.AUTH_GITHUB_SECRET);
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  trustHost: true,
-  session: { strategy: "jwt" },
-  pages: {
-    signIn: "/login",
-    error: "/login",
-  },
+  ...authConfig,
   providers: [
     ...(githubEnabled ? [GitHub] : []),
     Credentials({
@@ -37,6 +33,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
   ],
   callbacks: {
+    ...authConfig.callbacks,
     async jwt({ token, user, account, profile }) {
       if (account?.provider === "github") {
         const email =
@@ -62,11 +59,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         token.isDemo = true;
       }
       return token;
-    },
-    async session({ session, token }) {
-      session.user.id = token.sub ?? "";
-      session.user.isDemo = Boolean(token.isDemo);
-      return session;
     },
   },
 });
