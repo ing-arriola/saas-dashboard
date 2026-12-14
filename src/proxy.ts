@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
+import NextAuth from "next-auth";
 
-import { auth } from "@/lib/auth";
+import { authConfig } from "@/lib/auth.config";
+
+// Decode the session cookie only. Importing `@/lib/auth` would pull `pg`
+// into the edge bundle, which Netlify cannot load.
+const { auth } = NextAuth({
+  ...authConfig,
+  providers: [],
+  session: { strategy: "jwt" },
+});
 
 const publicPaths = [/^\/login\/?$/, /^\/api\/auth(\/|$)/, /^\/invite(\/|$)/, /^\/welcome\/?$/];
 
