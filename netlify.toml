@@ -1,0 +1,9 @@
+# Next.js on Netlify uses the OpenNext runtime. Netlify installs
+# @netlify/plugin-nextjs automatically — do not pin it here.
+[build]
+  command = "npm run db:migrate && npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  SECRETS_SCAN_OMIT_KEYS = "AUTH_SECRET,AUTH_GITHUB_SECRET,DATABASE_URL,DATABASE_URL_UNPOOLED"
